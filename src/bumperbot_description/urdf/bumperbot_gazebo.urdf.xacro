@@ -43,13 +43,18 @@
         <maxVel>0.1</maxVel>
     </gazebo>
     <!--Plugin nay duoc nap cho toan bo robot-->
+    <xacro:macro name="gazebo_controller_plugin" params="filename">
+        <plugin filename="${filename}" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>$(find bumperbot_controller)/config/bumperbot_controllers.yaml</parameters>
+            <xacro:if value="$(arg use_gazebo_odometry)">
+                <parameters>$(find bumperbot_controller)/config/gazebo_odometry.yaml</parameters>
+            </xacro:if>
+        </plugin>
+    </xacro:macro>
+
     <gazebo>
         <xacro:if value="$(arg is_ignition)"><!--ROS2 Humble-->
-            <plugin
-                filename="ign_ros2_control-system"
-                name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-                <parameters>$(find bumperbot_controller)/config/bumperbot_controllers.yaml</parameters>
-            </plugin>
+            <xacro:gazebo_controller_plugin filename="ign_ros2_control-system"/>
             <plugin filename = "ignition-gazebo-imu-system" name="ignition::gazebo::systems::Imu"></plugin>
             <plugin filename="ignition-gazebo-sensors-system" name = "ignition::gazebo::systems::Sensors">
                 <render_engine>ogre2</render_engine>
@@ -57,16 +62,28 @@
         </xacro:if>
 
         <xacro:unless value="$(arg is_ignition)"> <!--Iron or above-->
-            <plugin
-                filename = "gz_ros2_control_system"
-                name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-                <parameters>$(find bumperbot_controller)/config/bumperbot_controllers.yaml</parameters>
-            </plugin>
+            <xacro:gazebo_controller_plugin filename="gz_ros2_control_system"/>
             <plugin filename = "gz-sim-imu-system" name ="gz::sim::systems::Imu"></plugin>
             <plugin filename = "gz-sim-sensors-system" name = "gz::sim::systems::Sensors">
                 <render_engine>ogre2</render_engine>
             </plugin>
         </xacro:unless>
+
+        <xacro:if value="$(arg is_sim)">
+            <xacro:if value="$(arg use_gazebo_odometry)">
+                <xacro:property name="odometry_system_prefix"
+                                value="${'ignition-gazebo'
+                                         if xacro.arg('is_ignition').lower() in ('true', '1')
+                                         else 'gz-sim'}"/>
+                <plugin filename="${odometry_system_prefix}-odometry-publisher-system"
+                        name="gz::sim::systems::OdometryPublisher">
+                    <odom_frame>odom</odom_frame>
+                    <robot_base_frame>base_footprint</robot_base_frame>
+                    <odom_topic>/model/bumperbot/odometry</odom_topic>
+                    <tf_topic>/model/bumperbot/pose</tf_topic>
+                </plugin>
+            </xacro:if>
+        </xacro:if>
     </gazebo>
 
     <gazebo reference="imu_link">

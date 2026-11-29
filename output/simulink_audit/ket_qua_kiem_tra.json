@@ -1,0 +1,63 @@
+{
+  "verification_method": "Independent numerical reconstruction of MDL equations and delay connectivity; not direct Simulink execution. Parameters from gui_cho_ae/xuat_Jii_Jeffi_Beffi.m.",
+  "screenshot_verification": [
+    {
+      "with_coupling_disturbance": false,
+      "scope_high": 22.1049,
+      "scope_low": 0.1373,
+      "reconstructed_scope_rise_ms": 51.841361081614025,
+      "reconstructed_scope_overshoot_percent": 24.375082782389722,
+      "peak_deg": 27.459520685304245
+    },
+    {
+      "with_coupling_disturbance": true,
+      "scope_high": 22.1243,
+      "scope_low": 0.1325,
+      "reconstructed_scope_rise_ms": 47.28016091842697,
+      "reconstructed_scope_overshoot_percent": 19.879357403754984,
+      "peak_deg": 26.49612852151899
+    }
+  ],
+  "step_size_sensitivity": [
+    {
+      "h": 0.001,
+      "disturbed": false,
+      "rise_10_90_ms": 52.26126981034468,
+      "overshoot_pct": 24.816003115019296,
+      "peak": 27.459520685304245,
+      "peak_time": 0.105,
+      "settling_2pct_sample": 0.299,
+      "final": 22.000300013676018
+    },
+    {
+      "h": 0.001,
+      "disturbed": true,
+      "rise_10_90_ms": 47.55583912295298,
+      "overshoot_pct": 20.436947825086317,
+      "peak": 26.49612852151899,
+      "peak_time": 0.093,
+      "settling_2pct_sample": 0.28,
+      "final": 22.000278495755364
+    },
+    {
+      "h": 0.0001,
+      "disturbed": false,
+      "rise_10_90_ms": 52.25736392546411,
+      "overshoot_pct": 24.830767878111086,
+      "peak": 27.46276893318444,
+      "peak_time": 0.10540000000000001,
+      "settling_2pct_sample": 0.2984,
+      "final": 22.000299977756455
+    },
+    {
+      "h": 0.0001,
+      "disturbed": true,
+      "rise_10_90_ms": 48.336958541786835,
+      "overshoot_pct": 19.42691830796876,
+      "peak": 26.273922027753127,
+      "peak_time": 0.09330000000000001,
+      "settling_2pct_sample": 0.2801,
+      "final": 22.00027818116542
+    }
+  ]
+}

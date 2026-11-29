@@ -6,6 +6,7 @@ artifacts/
 symlink_install_manifest.txt
 
 # Python cache & compiled files
+/.venv/
 **/__pycache__/
 *.py[cod]
 *$py.class
@@ -15,3 +16,9 @@ symlink_install_manifest.txt
 .idea/
 *.swp
 *~
+
+# Trọng số nền tự tải và file nén nặng (tránh lỗi giới hạn 100MB của GitHub)
+weights/
+yolov8s-worldv2.pt
+ModelAI/results/yolo26n_warehouse_gazebo_output.zip
+ModelAI/results/yolo26n.pt

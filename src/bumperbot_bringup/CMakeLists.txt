@@ -9,9 +9,30 @@ endif()
 find_package(ament_cmake REQUIRED)
 
 install(
-    DIRECTORY launch
+    DIRECTORY config launch
     DESTINATION share/${PROJECT_NAME}
 )
+
+install(
+    PROGRAMS
+        scripts/faster_rcnn_detector.py
+        scripts/yolo_world_counter.py
+    DESTINATION lib/${PROJECT_NAME}
+)
+
+install(
+    PROGRAMS scripts/faster_rcnn_detector.py
+    DESTINATION lib/${PROJECT_NAME}
+    RENAME faster_rcnn_detector
+)
+
+install(
+    PROGRAMS scripts/yolo_world_counter.py
+    DESTINATION lib/${PROJECT_NAME}
+    RENAME yolo_world_counter
+)
+
+install(FILES scripts/fast_rcnn.py DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

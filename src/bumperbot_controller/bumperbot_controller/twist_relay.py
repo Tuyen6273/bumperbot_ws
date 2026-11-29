@@ -11,9 +11,9 @@ class TwistRelay(Node):
                                                         "bumperbot_controller/cmd_vel_unstamped",
                                                        self.controller_twist_callback, 
                                                        10)
-        self.controller_pub = self.create_subscription(TwistStamped,
-                                                       "/bumperbot_controller/cmd_vel",
-                                                       10)
+        self.controller_pub = self.create_publisher(TwistStamped,
+                                                    "/bumperbot_controller/cmd_vel",
+                                                    10)
 
         self.joy_sub = self.create_subscription(
             TwistStamped, 

@@ -1,0 +1,15 @@
+train: train/images
+val: valid/images
+test: test/images
+nc: 3
+names:
+- Trash
+- crate
+- work_lift
+roboflow:
+  workspace: tuyen-le-dfrun
+  project: warehouse_gazebo
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/tuyen-le-dfrun/warehouse_gazebo/dataset/1
+path: /kaggle/working/warehouse_gazebo-1

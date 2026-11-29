@@ -3,15 +3,12 @@
  * Vị trí: bumperbot_firmware/firmware/simple_motor_test/simple_motor_test.ino
  */
 
-// Chân điều khiển ĐỘNG CƠ PHẢI (Motor A)
 #define L298N_enA  14
 #define L298N_in1  26
 #define L298N_in2  27
-
-// Chân điều khiển ĐỘNG CƠ TRÁI (Motor B)
-#define L298N_enB  12
-#define L298N_in3  25
-#define L298N_in4  24
+#define L298N_in3  12
+#define L298N_in4  13
+#define L298N_enB  25
 
 // Tốc độ quay (PWM từ 0 - 255), đặt 180 để chạy vừa phải an toàn
 #define MOTOR_SPEED 180
@@ -31,6 +28,15 @@ void setup() {
 
     // 1. Đặt chiều quay TIẾN (Forward)
     // Bánh phải
+
+    // 2. Xuất xung PWM để 2 động cơ quay cùng tốc độ
+    analogWrite(L298N_enA, MOTOR_SPEED);
+    analogWrite(L298N_enB, MOTOR_SPEED);
+
+}
+
+void loop() {
+    // 2 động cơ đã được kích hoạt chạy liên tục ở hàm setup()
     digitalWrite(L298N_in1, HIGH);
     digitalWrite(L298N_in2, LOW);
 
@@ -38,15 +44,5 @@ void setup() {
     digitalWrite(L298N_in3, HIGH);
     digitalWrite(L298N_in4, LOW);
 
-    // 2. Xuất xung PWM để 2 động cơ quay cùng tốc độ
-    analogWrite(L298N_enA, MOTOR_SPEED);
-    analogWrite(L298N_enB, MOTOR_SPEED);
-
-    Serial.println(">> 2 dong co dang quay tien (Forward)!");
-}
-
-void loop() {
-    // 2 động cơ đã được kích hoạt chạy liên tục ở hàm setup()
-    delay(1000);
 }
 
