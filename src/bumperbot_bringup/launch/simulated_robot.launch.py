@@ -35,6 +35,7 @@ def generate_launch_description():
         package='bumperbot_bringup',
         executable='faster_rcnn_detector',
         condition=LaunchConfigurationNotEquals('checkpoint', ''),
+        additional_env={'PYTHONNOUSERSITE': '1'},
         parameters=[{
             'checkpoint': ParameterValue(LaunchConfiguration('checkpoint'), value_type=str),
             'architecture': LaunchConfiguration('architecture'),

@@ -20,6 +20,8 @@ def generate_launch_description():
             'world_name': LaunchConfiguration('world_name'),
             'headless': LaunchConfiguration('headless'),
             'use_gazebo_odometry': LaunchConfiguration('use_gazebo_odometry'),
+            'checkpoint': LaunchConfiguration('checkpoint'),
+            'architecture': LaunchConfiguration('architecture'),
         }.items(),
     )
 
@@ -120,6 +122,16 @@ def generate_launch_description():
             'yolo_model',
             default_value='/home/tuyen/bumperbot_ws/ModelAI/results/runs/yolo26n_warehouse_gazebo/weights/best.pt',
             description='Đường dẫn tới file trọng số YOLO đã train (best.pt).',
+        ),
+        DeclareLaunchArgument(
+            'checkpoint',
+            default_value='',
+            description='Đường dẫn tới checkpoint Fast R-CNN / Faster R-CNN (.pt/.pth).',
+        ),
+        DeclareLaunchArgument(
+            'architecture',
+            default_value='fasterrcnn_resnet50_fpn',
+            description='Kiến trúc cho faster_rcnn_detector (ví dụ: fast_rcnn).',
         ),
         DeclareLaunchArgument(
             'confidence',

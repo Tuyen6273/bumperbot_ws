@@ -22,3 +22,4 @@ weights/
 yolov8s-worldv2.pt
 ModelAI/results/yolo26n_warehouse_gazebo_output.zip
 ModelAI/results/yolo26n.pt
+ModelAI/results2/last.pt
